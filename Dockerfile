@@ -1,0 +1,9 @@
+FROM golang:1.26
+WORKDIR /app
+COPY go.mod go.sum ./
+RUN go env -w GOPATH=/go
+RUN go mod download
+COPY . .
+RUN go build -o server .
+EXPOSE 8080
+CMD ["./server"]
